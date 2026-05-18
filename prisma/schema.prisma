@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model LandingProject {
+  id                String   @id @default(cuid())
+  businessName      String
+  industry          String
+  zone              String?
+  whatsapp          String?
+  instagram         String?
+  currentWebsite    String?
+  targetAudience    String?
+  productsServices  String   @db.Text
+  mainProblem       String?  @db.Text
+  differentiators   String?  @db.Text
+  tone              String
+  colors            String?
+  visualStyle       String?
+  mainGoal          String
+  hasPhotos         Boolean  @default(false)
+  hasTestimonials   Boolean  @default(false)
+  hasPrices         Boolean  @default(false)
+  extraComments     String?  @db.Text
+
+  status            String   @default("Generado")
+
+  generatedContent  Json?
+  generatedFileName String?
+  generatedFileCode String?  @db.Text
+  generatedJson     Json?
+
+  internalNotes     String?  @db.Text
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
